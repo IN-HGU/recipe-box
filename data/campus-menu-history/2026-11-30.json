@@ -1,0 +1,612 @@
+[
+  {
+    "key": "haksik",
+    "name": "학생식당",
+    "sections": [
+      {
+        "sourceRow": 1,
+        "label": "든든한동 · 아침",
+        "options": [
+          [
+            {
+              "dishId": "7bcc9510b36d225b507cdced",
+              "name": "계란소고기미역죽",
+              "cafeteriaId": "haksik",
+              "cafeteria": "학생식당",
+              "cornerId": "deundeun",
+              "corner": "든든한동"
+            },
+            {
+              "dishId": "b78011ba0777a0a3f4c7e7e1",
+              "name": "고로케",
+              "cafeteriaId": "haksik",
+              "cafeteria": "학생식당",
+              "cornerId": "deundeun",
+              "corner": "든든한동"
+            },
+            {
+              "dishId": "d3a077a0ad72fb6cab84ecdc",
+              "name": "단무지",
+              "cafeteriaId": "haksik",
+              "cafeteria": "학생식당",
+              "cornerId": "deundeun",
+              "corner": "든든한동"
+            }
+          ]
+        ]
+      },
+      {
+        "sourceRow": 2,
+        "label": "든든한동 · 점심",
+        "options": [
+          [
+            {
+              "dishId": "5ed68e846fb7bda1c139dd89",
+              "name": "청양마요미트볼",
+              "cafeteriaId": "haksik",
+              "cafeteria": "학생식당",
+              "cornerId": "deundeun",
+              "corner": "든든한동"
+            },
+            {
+              "dishId": "22fd6baa99ff88aaa12688cd",
+              "name": "쌀밥",
+              "cafeteriaId": "haksik",
+              "cafeteria": "학생식당",
+              "cornerId": "deundeun",
+              "corner": "든든한동"
+            },
+            {
+              "dishId": "81a6b22f5130e471bfd39d33",
+              "name": "콩나물국",
+              "cafeteriaId": "haksik",
+              "cafeteria": "학생식당",
+              "cornerId": "deundeun",
+              "corner": "든든한동"
+            },
+            {
+              "dishId": "d23f5d8bd6803a79e92e5efb",
+              "name": "도토리묵&양념장",
+              "cafeteriaId": "haksik",
+              "cafeteria": "학생식당",
+              "cornerId": "deundeun",
+              "corner": "든든한동"
+            },
+            {
+              "dishId": "8633aabea5429ee756159ede",
+              "name": "오이무침",
+              "cafeteriaId": "haksik",
+              "cafeteria": "학생식당",
+              "cornerId": "deundeun",
+              "corner": "든든한동"
+            },
+            {
+              "dishId": "925808954c3624dd9af4b67c",
+              "name": "깍두기",
+              "cafeteriaId": "haksik",
+              "cafeteria": "학생식당",
+              "cornerId": "deundeun",
+              "corner": "든든한동"
+            }
+          ]
+        ]
+      },
+      {
+        "sourceRow": 3,
+        "label": "든든한동 · 저녁",
+        "options": [
+          [
+            {
+              "dishId": "79f02dcae39b29e5a2d41be0",
+              "name": "소고기궁중떡볶이",
+              "cafeteriaId": "haksik",
+              "cafeteria": "학생식당",
+              "cornerId": "deundeun",
+              "corner": "든든한동"
+            },
+            {
+              "dishId": "22fd6baa99ff88aaa12688cd",
+              "name": "쌀밥",
+              "cafeteriaId": "haksik",
+              "cafeteria": "학생식당",
+              "cornerId": "deundeun",
+              "corner": "든든한동"
+            },
+            {
+              "dishId": "27fa1405d9046caeca300ba9",
+              "name": "매운감자국",
+              "cafeteriaId": "haksik",
+              "cafeteria": "학생식당",
+              "cornerId": "deundeun",
+              "corner": "든든한동"
+            },
+            {
+              "dishId": "91247b8c29cdde19188b4656",
+              "name": "물만두튀김",
+              "cafeteriaId": "haksik",
+              "cafeteria": "학생식당",
+              "cornerId": "deundeun",
+              "corner": "든든한동"
+            },
+            {
+              "dishId": "3322e09197b144022afd94d2",
+              "name": "콩조림",
+              "cafeteriaId": "haksik",
+              "cafeteria": "학생식당",
+              "cornerId": "deundeun",
+              "corner": "든든한동"
+            },
+            {
+              "dishId": "f7ed9d6d0bcba6170094c0b3",
+              "name": "김치",
+              "cafeteriaId": "haksik",
+              "cafeteria": "학생식당",
+              "cornerId": "deundeun",
+              "corner": "든든한동"
+            }
+          ]
+        ]
+      },
+      {
+        "sourceRow": 4,
+        "label": "H:plate",
+        "options": [
+          [
+            {
+              "dishId": "c38c33d97caec94ea299ab32",
+              "name": "등심돈까스",
+              "cafeteriaId": "haksik",
+              "cafeteria": "학생식당",
+              "cornerId": "hplate",
+              "corner": "H:plate"
+            },
+            {
+              "dishId": "fcbcf6fccb5613bb8ced0e74",
+              "name": "치즈돈까스&떡볶이소스",
+              "cafeteriaId": "haksik",
+              "cafeteria": "학생식당",
+              "cornerId": "hplate",
+              "corner": "H:plate"
+            },
+            {
+              "dishId": "0fbd7fbf29ff78751de787ef",
+              "name": "불고기김치도리아",
+              "cafeteriaId": "haksik",
+              "cafeteria": "학생식당",
+              "cornerId": "hplate",
+              "corner": "H:plate"
+            }
+          ]
+        ]
+      },
+      {
+        "sourceRow": 5,
+        "label": "Asian Market",
+        "options": [
+          [
+            {
+              "dishId": "8a4f873c92a8df670e3d6f96",
+              "name": "라면",
+              "cafeteriaId": "haksik",
+              "cafeteria": "학생식당",
+              "cornerId": "asian-market",
+              "corner": "Asian Market"
+            },
+            {
+              "dishId": "086da717a201e47bdc79a0c9",
+              "name": "마요덮밥",
+              "cafeteriaId": "haksik",
+              "cafeteria": "학생식당",
+              "cornerId": "asian-market",
+              "corner": "Asian Market"
+            }
+          ]
+        ]
+      },
+      {
+        "sourceRow": 6,
+        "label": "Han’s Deli",
+        "options": [
+          [
+            {
+              "dishId": "75ae73848af67fefb74d2ba8",
+              "name": "찜닭",
+              "cafeteriaId": "haksik",
+              "cafeteria": "학생식당",
+              "cornerId": "hans-deli",
+              "corner": "Han’s Deli"
+            }
+          ]
+        ]
+      },
+      {
+        "sourceRow": 7,
+        "label": "따스한동",
+        "options": [
+          [
+            {
+              "dishId": "abbc0e8094e60ea58ebb96ec",
+              "name": "평양온반만두국",
+              "cafeteriaId": "haksik",
+              "cafeteria": "학생식당",
+              "cornerId": "ttaseuhan",
+              "corner": "따스한동"
+            },
+            {
+              "dishId": "9de4a3ff82d41fecb55a77c4",
+              "name": "마라샹궈덮밥",
+              "cafeteriaId": "haksik",
+              "cafeteria": "학생식당",
+              "cornerId": "ttaseuhan",
+              "corner": "따스한동"
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "key": "moms",
+    "name": "맘스키친",
+    "sections": [
+      {
+        "sourceRow": 1,
+        "label": "아침",
+        "options": [
+          [
+            {
+              "dishId": "128492cac20338094f63ce80",
+              "name": "식빵/모닝빵/단호박죽",
+              "cafeteriaId": "moms",
+              "cafeteria": "맘스키친",
+              "cornerId": null,
+              "corner": null
+            },
+            {
+              "dishId": "0cbfaaf25fbbdf7cb2af08cc",
+              "name": "후레이크/바나나",
+              "cafeteriaId": "moms",
+              "cafeteria": "맘스키친",
+              "cornerId": null,
+              "corner": null
+            },
+            {
+              "dishId": "883f914074778e5afb39fb85",
+              "name": "스크램블/비엔나소세지",
+              "cafeteriaId": "moms",
+              "cafeteria": "맘스키친",
+              "cornerId": null,
+              "corner": null
+            },
+            {
+              "dishId": "50cbb22f8d338e1ef88f7706",
+              "name": "우유/오렌지쥬스",
+              "cafeteriaId": "moms",
+              "cafeteria": "맘스키친",
+              "cornerId": null,
+              "corner": null
+            },
+            {
+              "dishId": "3a65a573e9c48c8f3b7097f1",
+              "name": "양배추샐러드/키위드레싱",
+              "cafeteriaId": "moms",
+              "cafeteria": "맘스키친",
+              "cornerId": null,
+              "corner": null
+            }
+          ]
+        ]
+      },
+      {
+        "sourceRow": 2,
+        "label": "점심",
+        "options": [
+          [
+            {
+              "dishId": "469146c7200a54f3b50d0da8",
+              "name": "왕만두순두부찌개",
+              "cafeteriaId": "moms",
+              "cafeteria": "맘스키친",
+              "cornerId": null,
+              "corner": null
+            },
+            {
+              "dishId": "06477a7549c3823c19ef80f5",
+              "name": "성시경\\'st 소세지버터계란밥/어묵탕",
+              "cafeteriaId": "moms",
+              "cafeteria": "맘스키친",
+              "cornerId": null,
+              "corner": null
+            },
+            {
+              "dishId": "fd37ffdf5616cf93df8939ed",
+              "name": "치즈돈까스",
+              "cafeteriaId": "moms",
+              "cafeteria": "맘스키친",
+              "cornerId": null,
+              "corner": null
+            },
+            {
+              "dishId": "76d70b4d0bd7aa47bd985ebb",
+              "name": "현미밥",
+              "cafeteriaId": "moms",
+              "cafeteria": "맘스키친",
+              "cornerId": null,
+              "corner": null
+            },
+            {
+              "dishId": "6f2bbe40767ea9e9fae4d381",
+              "name": "잡채,무생채",
+              "cafeteriaId": "moms",
+              "cafeteria": "맘스키친",
+              "cornerId": null,
+              "corner": null
+            },
+            {
+              "dishId": "2139369453368f6a29dc74a6",
+              "name": "김치",
+              "cafeteriaId": "moms",
+              "cafeteria": "맘스키친",
+              "cornerId": null,
+              "corner": null
+            },
+            {
+              "dishId": "6b8491368eabb0d7a5b24234",
+              "name": "양배추샐러드 (드레싱 2종)",
+              "cafeteriaId": "moms",
+              "cafeteria": "맘스키친",
+              "cornerId": null,
+              "corner": null
+            }
+          ]
+        ]
+      },
+      {
+        "sourceRow": 3,
+        "label": "저녁",
+        "options": [
+          [
+            {
+              "dishId": "469146c7200a54f3b50d0da8",
+              "name": "왕만두순두부찌개",
+              "cafeteriaId": "moms",
+              "cafeteria": "맘스키친",
+              "cornerId": null,
+              "corner": null
+            },
+            {
+              "dishId": "602fa2860824abc1c0cf1996",
+              "name": "사골떡만두국",
+              "cafeteriaId": "moms",
+              "cafeteria": "맘스키친",
+              "cornerId": null,
+              "corner": null
+            },
+            {
+              "dishId": "fd37ffdf5616cf93df8939ed",
+              "name": "치즈돈까스",
+              "cafeteriaId": "moms",
+              "cafeteria": "맘스키친",
+              "cornerId": null,
+              "corner": null
+            },
+            {
+              "dishId": "76d70b4d0bd7aa47bd985ebb",
+              "name": "현미밥",
+              "cafeteriaId": "moms",
+              "cafeteria": "맘스키친",
+              "cornerId": null,
+              "corner": null
+            },
+            {
+              "dishId": "6f2bbe40767ea9e9fae4d381",
+              "name": "잡채,무생채",
+              "cafeteriaId": "moms",
+              "cafeteria": "맘스키친",
+              "cornerId": null,
+              "corner": null
+            },
+            {
+              "dishId": "2139369453368f6a29dc74a6",
+              "name": "김치",
+              "cafeteriaId": "moms",
+              "cafeteria": "맘스키친",
+              "cornerId": null,
+              "corner": null
+            },
+            {
+              "dishId": "6b8491368eabb0d7a5b24234",
+              "name": "양배추샐러드 (드레싱 2종)",
+              "cafeteriaId": "moms",
+              "cafeteria": "맘스키친",
+              "cornerId": null,
+              "corner": null
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "key": "hyoam",
+    "name": "라운지",
+    "sections": [
+      {
+        "sourceRow": 2,
+        "label": "점심",
+        "options": [
+          [
+            {
+              "dishId": "4039486422ca2151ba0b0efe",
+              "name": "짜장면/짜장면곱배기",
+              "cafeteriaId": "hyoam",
+              "cafeteria": "라운지",
+              "cornerId": null,
+              "corner": null
+            },
+            {
+              "dishId": "5bc1f79f3f6c94d1c12475f4",
+              "name": "홍짬뽕",
+              "cafeteriaId": "hyoam",
+              "cafeteria": "라운지",
+              "cornerId": null,
+              "corner": null
+            },
+            {
+              "dishId": "808e3f69e1c736c27356658a",
+              "name": "찹쌀탕수육(소)",
+              "cafeteriaId": "hyoam",
+              "cafeteria": "라운지",
+              "cornerId": null,
+              "corner": null
+            },
+            {
+              "dishId": "8242eb4448682266e48a000f",
+              "name": "세트A(짜장+홍짬뽕+탕수육)",
+              "cafeteriaId": "hyoam",
+              "cafeteria": "라운지",
+              "cornerId": null,
+              "corner": null
+            },
+            {
+              "dishId": "3a2d1c42863d900fd6329066",
+              "name": "세트B(짜장+탕수육)",
+              "cafeteriaId": "hyoam",
+              "cafeteria": "라운지",
+              "cornerId": null,
+              "corner": null
+            },
+            {
+              "dishId": "ca8c1d7c27e17861af242ed3",
+              "name": "세트C(홍짬뽕+탕수육)",
+              "cafeteriaId": "hyoam",
+              "cafeteria": "라운지",
+              "cornerId": null,
+              "corner": null
+            },
+            {
+              "dishId": "b5abdcf65971c0072fa6a4b5",
+              "name": "돼지국밥",
+              "cafeteriaId": "hyoam",
+              "cafeteria": "라운지",
+              "cornerId": null,
+              "corner": null
+            },
+            {
+              "dishId": "48055deca1f0f70a9f061a03",
+              "name": "순두부찌개",
+              "cafeteriaId": "hyoam",
+              "cafeteria": "라운지",
+              "cornerId": null,
+              "corner": null
+            },
+            {
+              "dishId": "682fc23c026caed24b2fb913",
+              "name": "부대찌개",
+              "cafeteriaId": "hyoam",
+              "cafeteria": "라운지",
+              "cornerId": null,
+              "corner": null
+            },
+            {
+              "dishId": "edf4bba20a1f07da13c4314d",
+              "name": "닭강정",
+              "cafeteriaId": "hyoam",
+              "cafeteria": "라운지",
+              "cornerId": null,
+              "corner": null
+            }
+          ]
+        ]
+      },
+      {
+        "sourceRow": 3,
+        "label": "저녁",
+        "options": [
+          [
+            {
+              "dishId": "4039486422ca2151ba0b0efe",
+              "name": "짜장면/짜장면곱배기",
+              "cafeteriaId": "hyoam",
+              "cafeteria": "라운지",
+              "cornerId": null,
+              "corner": null
+            },
+            {
+              "dishId": "5bc1f79f3f6c94d1c12475f4",
+              "name": "홍짬뽕",
+              "cafeteriaId": "hyoam",
+              "cafeteria": "라운지",
+              "cornerId": null,
+              "corner": null
+            },
+            {
+              "dishId": "808e3f69e1c736c27356658a",
+              "name": "찹쌀탕수육(소)",
+              "cafeteriaId": "hyoam",
+              "cafeteria": "라운지",
+              "cornerId": null,
+              "corner": null
+            },
+            {
+              "dishId": "8242eb4448682266e48a000f",
+              "name": "세트A(짜장+홍짬뽕+탕수육)",
+              "cafeteriaId": "hyoam",
+              "cafeteria": "라운지",
+              "cornerId": null,
+              "corner": null
+            },
+            {
+              "dishId": "3a2d1c42863d900fd6329066",
+              "name": "세트B(짜장+탕수육)",
+              "cafeteriaId": "hyoam",
+              "cafeteria": "라운지",
+              "cornerId": null,
+              "corner": null
+            },
+            {
+              "dishId": "ca8c1d7c27e17861af242ed3",
+              "name": "세트C(홍짬뽕+탕수육)",
+              "cafeteriaId": "hyoam",
+              "cafeteria": "라운지",
+              "cornerId": null,
+              "corner": null
+            },
+            {
+              "dishId": "b5abdcf65971c0072fa6a4b5",
+              "name": "돼지국밥",
+              "cafeteriaId": "hyoam",
+              "cafeteria": "라운지",
+              "cornerId": null,
+              "corner": null
+            },
+            {
+              "dishId": "48055deca1f0f70a9f061a03",
+              "name": "순두부찌개",
+              "cafeteriaId": "hyoam",
+              "cafeteria": "라운지",
+              "cornerId": null,
+              "corner": null
+            },
+            {
+              "dishId": "682fc23c026caed24b2fb913",
+              "name": "부대찌개",
+              "cafeteriaId": "hyoam",
+              "cafeteria": "라운지",
+              "cornerId": null,
+              "corner": null
+            },
+            {
+              "dishId": "edf4bba20a1f07da13c4314d",
+              "name": "닭강정",
+              "cafeteriaId": "hyoam",
+              "cafeteria": "라운지",
+              "cornerId": null,
+              "corner": null
+            }
+          ]
+        ]
+      }
+    ]
+  }
+]

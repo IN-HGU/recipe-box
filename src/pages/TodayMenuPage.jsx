@@ -5,6 +5,7 @@ import "../components/campusMenu/style.css";
 
 const RANKING_WINDOW_MS = 30 * 60 * 1000;
 const RANKING_LIMIT = 5;
+const MIN_RANKING_REVIEWS = 3;
 
 function addRating(summaries, dishId, rating) {
     if (!summaries.has(dishId)) {
@@ -45,7 +46,8 @@ function getTopDishes(cafeterias, recentRatings) {
 
     for (const dish of dishes) {
         const rating = recentRatings.get(dish.dishId);
-        if (!rating || seenDishIds.has(dish.dishId)) continue;
+        if (!rating || rating.count < MIN_RANKING_REVIEWS) continue;
+        if (seenDishIds.has(dish.dishId)) continue;
 
         seenDishIds.add(dish.dishId);
         rankedDishes.push({
@@ -74,7 +76,7 @@ export default function TodayMenuPage({ reviews = [], onSelectDish }) {
         if (!reviews.length) return;
 
         setNow(Date.now());
-        const timer = setInterval(() => setNow(Date.now()), 1000);
+        const timer = setInterval(() => setNow(Date.now()), 600000);
         return () => clearInterval(timer);
     }, [reviews.length]);
 
@@ -120,7 +122,7 @@ export default function TodayMenuPage({ reviews = [], onSelectDish }) {
                     <section className="campus-menu-ranking" aria-labelledby="campus-menu-ranking-title">
                         <h2 id="campus-menu-ranking-title">최근 30분 인기 메뉴 TOP 5</h2>
                         {topDishes.length === 0 ? (
-                            <p>최근 30분 동안 등록된 평가가 없습니다.</p>
+                            <p>최근 30분 동안 리뷰가 {MIN_RANKING_REVIEWS}개 이상 등록된 메뉴가 없습니다.</p>
                         ) : (
                             <ol className="campus-menu-ranking-list" tabIndex={0}>
                                 {topDishes.map(({ dish, average }) => (
