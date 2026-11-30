@@ -1,272 +1,81 @@
-@import url("https://fonts.googleapis.com/css2?family=Antonio:wght@100..700&family=Poppins:wght@400;500;600;700;800&display=swap");
-
-:root {
-    color: #edf5ff;
-    background: #07111f;
-    font-family: "Poppins", sans-serif;
-    font-synthesis: none;
-    text-rendering: optimizeLegibility;
-}
-
-*,
-::before,
-::after {
-    box-sizing: border-box;
-}
-
+/* 전체 페이지 기본 설정 */
 html {
-    scroll-behavior: smooth;
+  background-color: white;
 }
 
 body {
-    margin: 0;
-    min-width: 320px;
-    background: #07111f;
-    color: #edf5ff;
+  margin: 0;
+  background-color: white;
+  color: #263746;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
 }
 
+/* 입력 요소 글꼴 */
 button,
 input,
 select,
 textarea {
-    font: inherit;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
 }
 
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible {
-    outline: 3px solid rgba(102, 199, 255, 0.36);
-    outline-offset: 3px;
-}
-
+/* 앱 전체 배경 */
 .recipe-app-shell {
-    min-height: 100vh;
-    background:
-        radial-gradient(circle at 80% 0%, rgba(44, 93, 139, 0.2), transparent 30rem),
-        #07111f;
+  background-color: white;
+  color: #263746;
 }
 
+/* 상단 제목 영역 */
 .app-header {
-    align-items: center;
-    background: rgba(7, 17, 31, 0.96);
-    border-bottom: 1px solid #263a52;
-    display: flex;
-    height: 78px;
-    justify-content: space-between;
-    left: 0;
-    padding: 0 5vw;
-    position: fixed;
-    right: 0;
-    top: 0;
-    z-index: 20;
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+  background-color: #eaf6ff;
+  border-bottom: 1px solid #c5e5f7;
 }
 
-.app-brand {
-    align-items: center;
-    color: #edf5ff;
-    display: inline-flex;
-    gap: 12px;
-    text-decoration: none;
+.app-header h1 {
+  margin: 0;
 }
 
-.app-brand img {
-    background: #fff;
-    border-radius: 10px;
-    height: 42px;
-    object-fit: contain;
-    padding: 3px;
-    width: 42px;
+/* 제목을 누르면 홈으로 이동하는 버튼 */
+.app-title {
+  padding: 10px;
+  background-color: #eaf6ff;
+  color: #245b7a;
+  border: none;
+  font-size: 28px;
+  font-weight: bold;
 }
 
-.app-brand span {
-    display: grid;
-    gap: 2px;
-}
-
-.app-brand small {
-    color: #79b9da;
-    font-size: 0.62rem;
-    font-weight: 800;
-    letter-spacing: 0.14em;
-}
-
-.app-brand strong {
-    font-size: 1rem;
-}
-
-.header-actions {
-    align-items: center;
-    display: flex;
-    gap: 10px;
-}
-
-.header-actions a {
-    align-items: center;
-    border: 1px solid #29425f;
-    border-radius: 9px;
-    color: #b9cbe0;
-    display: inline-flex;
-    font-size: 0.82rem;
-    gap: 7px;
-    justify-content: center;
-    padding: 9px 12px;
-    text-decoration: none;
-    transition: border-color 180ms ease, box-shadow 180ms ease, color 180ms ease;
-}
-
-.header-actions a:hover,
-.header-actions a:focus-visible {
-    border-color: #66c7ff;
-    box-shadow: 0 0 0 3px rgba(102, 199, 255, 0.12);
-    color: #66c7ff;
-}
-
+/* 본문 영역 */
 .recipe-main {
-    min-height: calc(100vh - 160px);
-    padding-top: 90px;
+  padding: 20px 0;
+  background-color: white;
 }
 
+/* 저장 실패 안내 */
+.recipe-main > p {
+  margin: 15px;
+  padding: 10px;
+  color: #b42318;
+}
+
+/* 하단 정보 영역 */
 .app-footer {
-    border-top: 1px solid #263a52;
-    color: #91a5bc;
-    padding: 24px 5vw;
+  padding: 20px;
+  background-color: #eaf6ff;
+  color: #245b7a;
+  border-top: 1px solid #c5e5f7;
+  text-align: center;
 }
 
-.footer-inner {
-    align-items: center;
-    display: flex;
-    gap: 18px;
-    justify-content: space-between;
-    margin: 0 auto;
-    max-width: 1240px;
+.app-footer p {
+  margin: 10px 0;
+  font-size: 14px;
 }
 
-.footer-inner > span a {
-    color: #edf5ff;
-    font-weight: 800;
-    text-decoration: none;
-}
-
-.footer-link-groups,
-.footer-links {
-    align-items: center;
-    display: flex;
-    gap: 8px;
-}
-
-.footer-link-groups {
-    gap: 18px;
-}
-
-.footer-links a {
-    align-items: center;
-    border: 1px solid #29425f;
-    border-radius: 8px;
-    color: #d5e4f2;
-    display: inline-flex;
-    height: 32px;
-    justify-content: center;
-    text-decoration: none;
-    transition: border-color 180ms ease, box-shadow 180ms ease, color 180ms ease;
-    width: 32px;
-}
-
-.footer-links a:hover,
-.footer-links a:focus-visible {
-    border-color: #66c7ff;
-    box-shadow: 0 0 0 3px rgba(102, 199, 255, 0.12);
-    color: #66c7ff;
-}
-
-@media (max-width: 620px) {
-    .app-header {
-        padding: 0 16px;
-    }
-
-    .app-brand small {
-        font-size: 0.55rem;
-    }
-
-    .app-brand strong {
-        font-size: 0.88rem;
-    }
-
-    .header-actions a:first-child {
-        display: none;
-    }
-
-    .footer-inner {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .footer-link-groups {
-        align-items: flex-start;
-        flex-wrap: wrap;
-    }
-}
-
-
-
-.app-menu-button {
-    display: none;
-}
-.app-menu-button:hover {
-    border-color: #66c7ff;
-    box-shadow: 0 0 0 3px rgba(102, 199, 255, 0.12);
-    color: #66c7ff;
-}
-.mobile-header-menu {
-    display: none;
-}
-.recipe-app-shell button {
-    transition: border-color 160ms ease, box-shadow 160ms ease, color 160ms ease;
-}
-.recipe-app-shell button:hover:not(:disabled) {
-    border-color: #66c7ff;
-    box-shadow: 0 0 0 3px rgba(102, 199, 255, 0.1);
-}
-@media (max-width: 620px) {
-    .app-menu-button {
-        align-items: center;
-        background: transparent;
-        border: 1px solid #29425f;
-        border-radius: 9px;
-        color: #b9cbe0;
-        cursor: pointer;
-        display: inline-flex;
-        height: 38px;
-        justify-content: center;
-        width: 38px;
-    }
-    .header-actions > a:nth-child(1),
-    .header-actions > a:nth-child(2) {
-        display: none;
-    }
-    .mobile-header-menu {
-        align-items: stretch;
-        background: rgba(7, 17, 31, 0.98);
-        border-bottom: 1px solid #263a52;
-        display: flex;
-        gap: 8px;
-        justify-content: flex-end;
-        padding: 10px 16px;
-        position: fixed;
-        right: 0;
-        top: 78px;
-        width: 100%;
-        z-index: 19;
-    }
-    .mobile-header-menu:not(.is-open) {
-        display: none;
-    }
-    .mobile-header-menu a {
-        border: 1px solid #29425f;
-        border-radius: 9px;
-        color: #b9cbe0;
-        padding: 8px 12px;
-        text-decoration: none;
-    }
+.app-footer a {
+  color: #245b7a;
 }

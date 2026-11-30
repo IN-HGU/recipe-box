@@ -3,27 +3,20 @@ import ReviewForm from "../components/review/ReviewForm";
 import { getAverageRating } from "../utils/reviewUtils";
 import "../components/review/review.css";
 
-export default function ReviewPage({
-  menu,
-  reviews,
-  onAddReview,
-  onBack
-}) {
+export default function ReviewPage({ menu, reviews, onAddReview, onBack }) {
   if (!menu) {
     return <p>메뉴를 선택해주세요.</p>;
   }
 
-  const menuReviews = reviews.filter(
-    review => review.dishId === menu.dishId
-  );
+  const menuReviews = reviews.filter((review) => review.dishId === menu.dishId);
 
   const average = getAverageRating(menuReviews);
 
-  const handleAddReview = input => {
+  const handleAddReview = (input) => {
     onAddReview({
       dishId: menu.dishId,
       rating: input.rating,
-      comment: input.comment
+      comment: input.comment,
     });
   };
 
@@ -40,7 +33,9 @@ export default function ReviewPage({
         {menu.corner ? " / " + menu.corner : ""}
       </p>
 
-      <p>평균 별점: {average}</p>
+      <p>
+        평균 별점: {typeof average === "number" ? average.toFixed(1) : average}
+      </p>
       <p>리뷰 수: {menuReviews.length}개</p>
 
       <h3>작성된 리뷰</h3>
