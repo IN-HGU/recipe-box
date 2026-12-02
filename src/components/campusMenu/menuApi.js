@@ -27,7 +27,8 @@ export function todayInKorea() {
 
 function splitMenuOptions(menuText) {
     // The API puts "or" on its own line between meal choices.
-    const choices = (menuText ?? "").split(/^[^\S\r\n]*or[^\S\r\n]*\r?$/im);
+    if (typeof menuText !== "string") return [];
+    const choices = menuText.split(/^[^\S\r\n]*or[^\S\r\n]*\r?$/im);
     const options = [];
 
     for (const choice of choices) {
@@ -36,7 +37,7 @@ function splitMenuOptions(menuText) {
             const text = line.trim();
             const isOriginLabel = /^[-<\s]*원산지\s*:/.test(text);
             const isSideDishHeading = /^\*\s*오늘의\s*반찬\s*$/.test(text);
-            if (!text || isOriginLabel || isSideDishHeading) continue;
+            if (!text || text === "-" || isOriginLabel || isSideDishHeading) continue;
 
             const name = text.replace(/^-\s+/, "").replace(/^\[\s*(.*?)\s*\]$/, "$1").trim();
             if (name) dishes.push(name.normalize("NFC").replace(/\s+/g, " "));
@@ -49,58 +50,86 @@ function splitMenuOptions(menuText) {
 }
 
 async function makeDish(cafeteria, slot, name) {
-    // Match the IDs in the menu archive. The serving date is intentionally omitted.
-    const key = [cafeteria.key, slot.cornerId ?? "", name].join("|");
-    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(key));
-    const dishId = Array.from(new Uint8Array(digest).slice(0, 12), (byte) =>
-        byte.toString(16).padStart(2, "0")
-    ).join("");
+    let dishId = null;
+    if (slot) {
+        // Match the IDs in the menu archive. The serving date is intentionally omitted.
+        const key = [cafeteria.key, slot.cornerId ?? "", name].join("|");
+        const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(key));
+        dishId = Array.from(new Uint8Array(digest).slice(0, 12), (byte) =>
+            byte.toString(16).padStart(2, "0")
+        ).join("");
+    }
 
     return {
         dishId,
         name,
         cafeteriaId: cafeteria.key,
         cafeteria: cafeteria.name,
-        cornerId: slot.cornerId ?? null,
-        corner: slot.corner ?? null,
+        cornerId: slot?.cornerId ?? null,
+        corner: slot?.corner ?? null,
     };
 }
 
-export async function normalizeMenu(data) {
-    const menu = [];
+function alignMenuRows(rows, namedSlots, slotCount) {
+    if (rows.length === slotCount || rows.length === 0) return rows;
+    if (namedSlots?.length !== slotCount) return null;
 
+    // The portal only shows today's menu. Match the dishes in order before trusting its slot labels.
+    const namedMenus = namedSlots.map(splitMenuOptions);
+    const postedRows = rows.filter((options) => options.length > 0);
+    const postedNamedMenus = namedMenus.filter((options) => options.length > 0);
+    if (JSON.stringify(postedRows) !== JSON.stringify(postedNamedMenus)) return null;
+
+    let nextRow = 0;
+    return namedMenus.map((options) => options.length ? postedRows[nextRow++] : []);
+}
+
+async function makeSection(cafeteria, slot, namesByOption, index) {
+    const options = await Promise.all(namesByOption.map((names) =>
+        Promise.all(names.map((name) => makeDish(cafeteria, slot, name))),
+    ));
+    const label = slot ? [slot.corner, slot.meal].filter(Boolean).join(" · ") : `메뉴 ${index + 1}`;
+    return { sourceRow: index + 1, label, options };
+}
+
+export async function normalizeMenu(data, namedSlots) {
+    if (!cafeterias.some(({ key }) => Array.isArray(data?.[key]))) {
+        throw new Error("Unexpected menu response");
+    }
+
+    const menu = [];
     for (const cafeteria of cafeterias) {
         const rows = data?.[cafeteria.key];
-        // A shorter layout may shift the meal labels and the staff-only row.
-        const hasExpectedRows = Array.isArray(rows)
-            && (rows.length === 0 || rows.length === cafeteria.slots.length);
-        if (!hasExpectedRows) {
-            throw new Error(`Unexpected menu layout for ${cafeteria.key}`);
+        const { key, name, slots } = cafeteria;
+        if (!Array.isArray(rows)) {
+            menu.push({ key, name, sections: [], unavailable: true });
+            continue;
         }
 
+        const postedMenus = rows.map((row) => splitMenuOptions(row?.menu_kor));
+        const alignedMenus = alignMenuRows(postedMenus, namedSlots?.[key], slots.length);
+        const menus = alignedMenus ?? postedMenus;
         const sections = [];
-        for (const [index, row] of rows.entries()) {
-            const slot = cafeteria.slots[index];
-            if (!slot) continue;
-
-            const namesByOption = splitMenuOptions(row?.menu_kor);
-            if (!namesByOption.length) continue;
-
-            const options = await Promise.all(namesByOption.map((names) => {
-                const dishes = names.map((name) => makeDish(cafeteria, slot, name));
-                return Promise.all(dishes);
-            }));
-            const label = [slot.corner, slot.meal].filter(Boolean).join(" · ");
-            sections.push({ sourceRow: index + 1, label, options });
+        for (const [index, options] of menus.entries()) {
+            const slot = alignedMenus ? slots[index] : null;
+            // The first Lounge row may be the staff-only lunch even when the layout is incomplete.
+            if (alignedMenus ? !slot : !options.length || slots[index] === null) continue;
+            sections.push(await makeSection(cafeteria, slot, options, index));
         }
 
-        menu.push({ key: cafeteria.key, name: cafeteria.name, sections });
+        menu.push(alignedMenus ? { key, name, sections } : { key, name, sections, unassigned: true });
     }
 
     return menu;
 }
 
-export async function fetchMenu(date, signal) {
+async function fetchBrowserMenuSlots(signal) {
+    const response = await fetch("/api/hisnet-menu", { signal });
+    if (!response.ok) throw new Error(`Named menu request failed (${response.status})`);
+    return response.json();
+}
+
+export async function fetchMenu(date, signal, fetchNamedSlots = fetchBrowserMenuSlots) {
     const url = new URL(MENU_URL);
     url.searchParams.set("date", date.replaceAll("-", ""));
 
@@ -109,5 +138,20 @@ export async function fetchMenu(date, signal) {
         throw new Error(`Menu request failed (${response.status})`);
     }
 
-    return normalizeMenu(await response.json());
+    const data = await response.json();
+    const hasOmittedRows = cafeterias.some(({ key, slots }) => {
+        const rows = data?.[key];
+        return Array.isArray(rows) && rows.length > 0 && rows.length < slots.length;
+    });
+
+    let namedSlots;
+    if (hasOmittedRows && date === todayInKorea()) {
+        try {
+            namedSlots = await fetchNamedSlots(signal);
+        } catch (error) {
+            if (signal?.aborted) throw error;
+        }
+    }
+
+    return normalizeMenu(data, namedSlots);
 }
