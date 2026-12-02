@@ -45,6 +45,7 @@ function getTopDishes(cafeterias, recentRatings) {
     const seenDishIds = new Set();
 
     for (const dish of dishes) {
+        if (!dish.dishId) continue;
         const rating = recentRatings.get(dish.dishId);
         if (!rating || rating.count < MIN_RANKING_REVIEWS) continue;
         if (seenDishIds.has(dish.dishId)) continue;
