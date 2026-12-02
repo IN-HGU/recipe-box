@@ -1,59 +1,38 @@
 import { useEffect, useState } from "react";
 import TodayMenuPage from "./pages/TodayMenuPage";
 import ReviewPage from "./pages/ReviewPage";
+import { getReviewErrorMessage, saveReview, subscribeReviews } from "./api/reviewApi";
 import "./index.css";
-
-const REVIEW_STORAGE_KEY = "hgu-menu-reviews";
-
-// 저장된 리뷰 불러오기
-function loadReviews() {
-  try {
-    const saved = localStorage.getItem(REVIEW_STORAGE_KEY);
-
-    if (!saved) {
-      return [];
-    }
-
-    const data = JSON.parse(saved);
-
-    if (!Array.isArray(data)) {
-      return [];
-    }
-
-    return data.filter(
-      (review) =>
-        review !== null &&
-        typeof review === "object" &&
-        typeof review.id === "string" &&
-        typeof review.dishId === "string" &&
-        typeof review.comment === "string" &&
-        Number.isInteger(review.rating) &&
-        review.rating >= 1 &&
-        review.rating <= 5,
-    );
-  } catch {
-    return [];
-  }
-}
 
 export default function App() {
   const [page, setPage] = useState("home");
   const [selectedMenu, setSelectedMenu] = useState(null);
-  const [reviews, setReviews] = useState(loadReviews);
-  const [saveError, setSaveError] = useState("");
+  const [reviews, setReviews] = useState([]);
+  const [reviewError, setReviewError] = useState("");
+  const [reviewsLoading, setReviewsLoading] = useState(true);
+  const [reviewAttempt, setReviewAttempt] = useState(0);
 
-  // 리뷰가 변경되면 브라우저에 저장
+  // Firestore 변경을 구독하고 화면을 떠날 때 구독을 해제한다.
   useEffect(() => {
-    try {
-      localStorage.setItem(REVIEW_STORAGE_KEY, JSON.stringify(reviews));
+    return subscribeReviews(
+      (data) => {
+        setReviews(data);
+        setReviewError("");
+        setReviewsLoading(false);
+      },
+      (error) => {
+        console.error("리뷰 조회 실패:", error);
+        setReviewError(getReviewErrorMessage(error));
+        setReviewsLoading(false);
+      },
+    );
+  }, [reviewAttempt]);
 
-      setSaveError("");
-    } catch {
-      setSaveError(
-        "리뷰를 저장하지 못했습니다. 새로고침하면 사라질 수 있습니다.",
-      );
-    }
-  }, [reviews]);
+  function retryReviews() {
+    setReviewError("");
+    setReviewsLoading(true);
+    setReviewAttempt((previous) => previous + 1);
+  }
 
   // 선택한 메뉴의 리뷰 화면으로 이동
   function handleSelectDish(menu) {
@@ -68,16 +47,9 @@ export default function App() {
   }
 
   // 리뷰 추가
-  function handleAddReview(input) {
-    const newReview = {
-      id: Date.now().toString() + "-" + Math.random().toString(36).slice(2),
-      dishId: input.dishId,
-      rating: input.rating,
-      comment: input.comment.trim(),
-      createdAt: new Date().toISOString(),
-    };
-
-    setReviews((previousReviews) => [...previousReviews, newReview]);
+  async function handleAddReview(input) {
+    await saveReview(input);
+    // 목록 갱신은 위 구독에서 처리하여 같은 리뷰가 두 번 추가되지 않게 한다.
   }
 
   return (
@@ -91,7 +63,13 @@ export default function App() {
       </header>
 
       <main id="top" className="recipe-main">
-        {saveError && <p role="alert">{saveError}</p>}
+        {reviewsLoading && <p role="status">리뷰를 불러오는 중입니다…</p>}
+        {reviewError && (
+          <div role="alert">
+            <p>{reviewError}</p>
+            <button type="button" onClick={retryReviews}>리뷰 다시 불러오기</button>
+          </div>
+        )}
 
         {page === "home" && (
           <TodayMenuPage reviews={reviews} onSelectDish={handleSelectDish} />
@@ -103,6 +81,8 @@ export default function App() {
             reviews={reviews}
             onAddReview={handleAddReview}
             onBack={handleGoHome}
+            reviewsLoading={reviewsLoading}
+            reviewError={reviewError}
           />
         )}
       </main>

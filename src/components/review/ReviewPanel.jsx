@@ -25,7 +25,7 @@ export default function ReviewPanel({
   }
 
   const handleAddReview = input => {
-    onAddReview({
+    return onAddReview({
       dishId: menu.dishId,
       rating: input.rating,
       comment: input.comment
