@@ -67,6 +67,42 @@ function getTopDishes(cafeterias, recentRatings) {
     return rankedDishes.slice(0, RANKING_LIMIT);
 }
 
+// 학생식당은 코너(든든한동, H:plate 등)마다 카드를 따로 만든다.
+// 섹션 이름이 "든든한동 · 아침"이면 "든든한동" 카드 안에 "아침"으로 넣는다.
+function splitCorners(cafeteria) {
+    const cornerCards = [];
+
+    for (const section of cafeteria.sections) {
+        const [corner, meal] = section.label.split(" · ");
+        let card = cornerCards.find((item) => item.name === corner);
+        if (!card) {
+            card = { key: `${cafeteria.key}-${corner}`, name: corner, sections: [] };
+            cornerCards.push(card);
+        }
+        card.sections.push({ ...section, label: meal || "" });
+    }
+
+    return cornerCards;
+}
+
+// 화면에 보여줄 묶음을 만든다: [{ title: "학생식당", cards }, { title: "다른 식당", cards }]
+// 메뉴가 없는 곳도 같은 모양의 카드로 보여준다.
+function buildGroups(cafeterias) {
+    const haksik = { title: "학생식당", cards: [] };
+    const others = { title: "다른 식당", cards: [] };
+
+    for (const cafeteria of cafeterias) {
+        if (cafeteria.key === "haksik") {
+            const canSplit = !cafeteria.unassigned && cafeteria.sections.length > 0;
+            haksik.cards.push(...(canSplit ? splitCorners(cafeteria) : [cafeteria]));
+        } else {
+            others.cards.push(cafeteria);
+        }
+    }
+
+    return [haksik, others].filter((group) => group.cards.length > 0);
+}
+
 export default function TodayMenuPage({ reviews = [], onSelectDish }) {
     const [date] = useState(todayInKorea);
     const [attempt, setAttempt] = useState(0);
@@ -99,6 +135,7 @@ export default function TodayMenuPage({ reviews = [], onSelectDish }) {
 
     const { allRatings, recentRatings } = getRatingSummaries(reviews, now);
     const topDishes = getTopDishes(result?.cafeterias ?? [], recentRatings);
+    const groups = buildGroups(result?.cafeterias ?? []);
 
     function retry() {
         setResult(null);
@@ -153,18 +190,27 @@ export default function TodayMenuPage({ reviews = [], onSelectDish }) {
                         </section>
                     )}
 
-                    {/* 화면이 넓으면 한 줄에 3개(col-lg-4), 중간이면 2개(col-md-6), 좁으면 1개(col-12) */}
-                    <div className="row g-4 align-items-start">
-                        {result.cafeterias.map((cafeteria) => (
-                            <div key={cafeteria.key} className="col-12 col-md-6 col-lg-4">
-                                <CafeteriaSection
-                                    cafeteria={cafeteria}
-                                    ratingSummaries={allRatings}
-                                    onSelectDish={onSelectDish}
-                                />
+                    {groups.map((group) => (
+                        <section key={group.title} className="mb-4">
+                            <h2 className="fs-4 fw-bold text-hgu border-bottom pb-2 mb-3">{group.title}</h2>
+                            {/* 화면이 넓으면 한 줄에 3개(col-lg-4), 중간이면 2개(col-md-6), 좁으면 1개(col-12) */}
+                            <div className="row g-4 align-items-start">
+                                {group.cards.map((card) => (
+                                    <div key={card.key} className="col-12 col-md-6 col-lg-4">
+                                        <CafeteriaSection
+                                            cafeteria={card}
+                                            ratingSummaries={allRatings}
+                                            onSelectDish={onSelectDish}
+                                        />
+                                    </div>
+                                ))}
                             </div>
-                        ))}
-                    </div>
+                        </section>
+                    ))}
+
+                    {groups.length === 0 && (
+                        <p className="alert alert-secondary">오늘은 운영하는 식당이 없습니다.</p>
+                    )}
                 </>
             )}
         </section>
