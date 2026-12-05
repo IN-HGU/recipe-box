@@ -1,11 +1,15 @@
 import { useEffect, useState } from "react";
 import TodayMenuPage from "./pages/TodayMenuPage";
 import ReviewPage from "./pages/ReviewPage";
+import AllMenuPage from "./pages/AllMenuPage";
 import { getReviewErrorMessage, saveReview, subscribeReviews } from "./api/reviewApi";
 import "./index.css";
 
 export default function App() {
   const [page, setPage] = useState("home");
+  // 리뷰 화면에서 뒤로가기를 누르면 돌아갈 화면 ("home" 또는 "allMenu")
+  const [previousPage, setPreviousPage] = useState("home");
+  const [menuOpen, setMenuOpen] = useState(false);
   const [selectedMenu, setSelectedMenu] = useState(null);
   const [reviews, setReviews] = useState([]);
   const [reviewError, setReviewError] = useState("");
@@ -34,16 +38,29 @@ export default function App() {
     setReviewAttempt((previous) => previous + 1);
   }
 
-  // 선택한 메뉴의 리뷰 화면으로 이동
+  // 선택한 메뉴의 리뷰 화면으로 이동 (지금 화면을 기억해 둔다)
   function handleSelectDish(menu) {
+    setPreviousPage(page);
     setSelectedMenu(menu);
     setPage("review");
   }
 
+  // 원하는 화면으로 이동하고 햄버거 메뉴를 닫는다.
+  function goToPage(nextPage) {
+    setPage(nextPage);
+    setSelectedMenu(null);
+    setMenuOpen(false);
+    window.scrollTo(0, 0);
+  }
+
   // 홈 화면으로 이동
   function handleGoHome() {
-    setPage("home");
-    setSelectedMenu(null);
+    goToPage("home");
+  }
+
+  // 리뷰 화면에서 뒤로가기: 들어오기 전 화면으로 돌아간다.
+  function handleBackFromReview() {
+    goToPage(previousPage);
   }
 
   // 리뷰 추가
@@ -55,11 +72,47 @@ export default function App() {
   return (
     <div className="recipe-app-shell">
       <header className="app-header">
+        <button
+          type="button"
+          className="hamburger-button"
+          aria-label="메뉴 열기"
+          aria-expanded={menuOpen}
+          aria-controls="side-menu"
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          ☰
+        </button>
+
         <h1>
           <button type="button" className="app-title" onClick={handleGoHome}>
             오늘의 메뉴 IN HGU
           </button>
         </h1>
+
+        {menuOpen && (
+          <nav id="side-menu" className="side-menu" aria-label="페이지 이동">
+            <ul>
+              <li>
+                <button
+                  type="button"
+                  className={page === "home" ? "active" : ""}
+                  onClick={() => goToPage("home")}
+                >
+                  오늘의 메뉴
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  className={page === "allMenu" ? "active" : ""}
+                  onClick={() => goToPage("allMenu")}
+                >
+                  전체 메뉴
+                </button>
+              </li>
+            </ul>
+          </nav>
+        )}
       </header>
 
       <main id="top" className="recipe-main">
@@ -75,12 +128,16 @@ export default function App() {
           <TodayMenuPage reviews={reviews} onSelectDish={handleSelectDish} />
         )}
 
+        {page === "allMenu" && (
+          <AllMenuPage reviews={reviews} onSelectDish={handleSelectDish} onBack={handleGoHome} />
+        )}
+
         {page === "review" && selectedMenu && (
           <ReviewPage
             menu={selectedMenu}
             reviews={reviews}
             onAddReview={handleAddReview}
-            onBack={handleGoHome}
+            onBack={handleBackFromReview}
             reviewsLoading={reviewsLoading}
             reviewError={reviewError}
           />
