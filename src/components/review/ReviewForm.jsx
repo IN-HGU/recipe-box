@@ -61,20 +61,29 @@ export default function ReviewForm({ onAddReview, disabled = false }) {
 
   return (
     <form className="review-form" onSubmit={handleSubmit} aria-busy={saving}>
-      <label>
-        별점
-        <select disabled={saving || disabled} value={rating} onChange={event => setRating(Number(event.target.value))}>
-          <option value={1}>1점</option>
-          <option value={2}>2점</option>
-          <option value={3}>3점</option>
-          <option value={4}>4점</option>
-          <option value={5}>5점</option>
+      <div className="mb-3">
+        <label htmlFor="review-rating" className="form-label fw-bold">별점</label>
+        <select
+          id="review-rating"
+          className="form-select"
+          style={{ maxWidth: "160px" }}
+          disabled={saving || disabled}
+          value={rating}
+          onChange={event => setRating(Number(event.target.value))}
+        >
+          <option value={1}>★ 1점</option>
+          <option value={2}>★★ 2점</option>
+          <option value={3}>★★★ 3점</option>
+          <option value={4}>★★★★ 4점</option>
+          <option value={5}>★★★★★ 5점</option>
         </select>
-      </label>
+      </div>
 
-      <label>
-        리뷰 내용
+      <div className="mb-3">
+        <label htmlFor="review-comment" className="form-label fw-bold">리뷰 내용</label>
         <textarea
+          id="review-comment"
+          className="form-control"
           ref={commentRef}
           rows={4}
           maxLength={500}
@@ -83,12 +92,13 @@ export default function ReviewForm({ onAddReview, disabled = false }) {
           onChange={event => setComment(event.target.value)}
           placeholder="메뉴에 대한 의견을 입력하세요."
         />
-      </label>
+        <div className="form-text text-end">{comment.length} / 500</div>
+      </div>
 
-      <p className="review-error" role="alert">{error}</p>
-      <p role="status">{saving ? "리뷰를 저장하고 있습니다…" : success}</p>
+      <p className="text-danger small mb-2" role="alert">{error}</p>
+      <p className="text-success small mb-2" role="status">{saving ? "리뷰를 저장하고 있습니다…" : success}</p>
 
-      <button type="submit" disabled={saving || disabled}>
+      <button type="submit" className="btn btn-hgu w-100" disabled={saving || disabled}>
         {saving ? "저장 중…" : "리뷰 등록"}
       </button>
     </form>
