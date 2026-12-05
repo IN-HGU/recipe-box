@@ -1,11 +1,15 @@
 import { useEffect, useState } from "react";
 import TodayMenuPage from "./pages/TodayMenuPage";
 import ReviewPage from "./pages/ReviewPage";
+import AllMenuPage from "./pages/AllMenuPage";
 import { getReviewErrorMessage, saveReview, subscribeReviews } from "./api/reviewApi";
 import "./index.css";
 
 export default function App() {
   const [page, setPage] = useState("home");
+  // 리뷰 화면에서 뒤로가기를 누르면 돌아갈 화면 ("home" 또는 "allMenu")
+  const [previousPage, setPreviousPage] = useState("home");
+  const [menuOpen, setMenuOpen] = useState(false);
   const [selectedMenu, setSelectedMenu] = useState(null);
   const [reviews, setReviews] = useState([]);
   const [reviewError, setReviewError] = useState("");
@@ -34,16 +38,30 @@ export default function App() {
     setReviewAttempt((previous) => previous + 1);
   }
 
-  // 선택한 메뉴의 리뷰 화면으로 이동
+  // 선택한 메뉴의 리뷰 화면으로 이동 (지금 화면을 기억해 둔다)
   function handleSelectDish(menu) {
+    setPreviousPage(page);
     setSelectedMenu(menu);
     setPage("review");
+    window.scrollTo(0, 0);
+  }
+
+  // 원하는 화면으로 이동하고 햄버거 메뉴를 닫는다.
+  function goToPage(nextPage) {
+    setPage(nextPage);
+    setSelectedMenu(null);
+    setMenuOpen(false);
+    window.scrollTo(0, 0);
   }
 
   // 홈 화면으로 이동
   function handleGoHome() {
-    setPage("home");
-    setSelectedMenu(null);
+    goToPage("home");
+  }
+
+  // 리뷰 화면에서 뒤로가기: 들어오기 전 화면으로 돌아간다.
+  function handleBackFromReview() {
+    goToPage(previousPage);
   }
 
   // 리뷰 추가
@@ -53,21 +71,68 @@ export default function App() {
   }
 
   return (
-    <div className="recipe-app-shell">
-      <header className="app-header">
-        <h1>
-          <button type="button" className="app-title" onClick={handleGoHome}>
+    <div className="d-flex flex-column min-vh-100 bg-light">
+      {/* 상단 Navbar: 사이트 이름 + 오른쪽 햄버거 버튼 */}
+      <nav className="navbar navbar-dark bg-hgu shadow-sm">
+        <div className="container position-relative">
+          {/* 제목을 가운데에 두기 위해 햄버거 버튼과 같은 너비의 빈 칸 */}
+          <span className="invisible p-2" style={{ width: "42px" }} aria-hidden="true"></span>
+
+          <button
+            type="button"
+            className="navbar-brand btn btn-link text-white fw-bold fs-4 text-decoration-none mx-auto"
+            onClick={handleGoHome}
+          >
             오늘의 메뉴 IN HGU
           </button>
-        </h1>
-      </header>
 
-      <main id="top" className="recipe-main">
-        {reviewsLoading && <p role="status">리뷰를 불러오는 중입니다…</p>}
+          {/* 햄버거 버튼: 흰색 선 세 줄 (열려 있으면 배경이 밝아진다) */}
+          <button
+            type="button"
+            className={"hamburger-button btn border-0 rounded-3 p-2" + (menuOpen ? " open" : "")}
+            aria-label="메뉴 열기"
+            aria-expanded={menuOpen}
+            aria-controls="side-menu"
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            <span className="d-flex flex-column gap-1">
+              <span className="hamburger-line"></span>
+              <span className="hamburger-line"></span>
+              <span className="hamburger-line"></span>
+            </span>
+          </button>
+
+          {menuOpen && (
+            <div id="side-menu" className="side-menu card shadow">
+              <div className="list-group list-group-flush">
+                <button
+                  type="button"
+                  className={"list-group-item list-group-item-action" + (page === "home" ? " active" : "")}
+                  onClick={() => goToPage("home")}
+                >
+                  오늘의 메뉴
+                </button>
+                <button
+                  type="button"
+                  className={"list-group-item list-group-item-action" + (page === "allMenu" ? " active" : "")}
+                  onClick={() => goToPage("allMenu")}
+                >
+                  전체 메뉴
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      </nav>
+
+      <main id="top" className="container py-4 flex-grow-1">
+        {reviewsLoading && <p className="text-secondary" role="status">리뷰를 불러오는 중입니다…</p>}
         {reviewError && (
-          <div role="alert">
-            <p>{reviewError}</p>
-            <button type="button" onClick={retryReviews}>리뷰 다시 불러오기</button>
+          <div className="alert alert-danger d-flex justify-content-between align-items-center" role="alert">
+            <span>{reviewError}</span>
+            <button type="button" className="btn btn-outline-danger btn-sm" onClick={retryReviews}>
+              리뷰 다시 불러오기
+            </button>
           </div>
         )}
 
@@ -75,22 +140,26 @@ export default function App() {
           <TodayMenuPage reviews={reviews} onSelectDish={handleSelectDish} />
         )}
 
+        {page === "allMenu" && (
+          <AllMenuPage reviews={reviews} onSelectDish={handleSelectDish} onBack={handleGoHome} />
+        )}
+
         {page === "review" && selectedMenu && (
           <ReviewPage
             menu={selectedMenu}
             reviews={reviews}
             onAddReview={handleAddReview}
-            onBack={handleGoHome}
+            onBack={handleBackFromReview}
             reviewsLoading={reviewsLoading}
             reviewError={reviewError}
           />
         )}
       </main>
 
-      <footer className="app-footer">
-        <p>오늘의 메뉴 IN HGU</p>
-
-        <p>
+      {/* 하단 Footer */}
+      <footer className="bg-white border-top py-3 text-center text-secondary small">
+        <p className="mb-1">오늘의 메뉴 IN HGU</p>
+        <p className="mb-0">
           Based on{" "}
           <a
             href="https://github.com/a2rp/recipe-box"
