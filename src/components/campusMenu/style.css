@@ -120,3 +120,31 @@
   margin: 10px 0;
   color: #245b7a;
 }
+
+/* 전체 메뉴 페이지 */
+.campus-menu-detail {
+  display: block;
+  margin-top: 4px;
+  color: #526b7b;
+  font-size: 13px;
+}
+
+.all-menu-period {
+  margin: 0;
+  color: #526b7b;
+}
+
+.all-menu-search {
+  display: block;
+  margin-bottom: 20px;
+  color: #245b7a;
+}
+
+.all-menu-search input {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  margin-top: 6px;
+  padding: 8px;
+  border: 1px solid #a8d4ef;
+}

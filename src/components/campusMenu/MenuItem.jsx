@@ -1,8 +1,11 @@
-export default function MenuItem({ dish, average, onSelectDish }) {
+export default function MenuItem({ dish, average, detail, onSelectDish }) {
     const ratingText = average == null ? "평가 없음" : `★ ${average.toFixed(1)}`;
     const dishDetails = (
         <>
-            <span>{dish.name}</span>
+            <span>
+                {dish.name}
+                {detail && <small className="campus-menu-detail">{detail}</small>}
+            </span>
             <span className="campus-menu-rating">{ratingText}</span>
         </>
     );
