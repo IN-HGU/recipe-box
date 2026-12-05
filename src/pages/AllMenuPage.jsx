@@ -54,53 +54,63 @@ export default function AllMenuPage({ reviews = [], onSelectDish, onBack }) {
   }
 
   return (
-    <section className="campus-menu" lang="ko" aria-labelledby="all-menu-title">
-      <button type="button" onClick={onBack}>
-        뒤로가기
+    <section lang="ko" aria-labelledby="all-menu-title">
+      <button type="button" className="btn btn-outline-secondary btn-sm mb-3" onClick={onBack}>
+        ← 뒤로가기
       </button>
 
-      <header className="campus-menu-heading">
-        <h1 id="all-menu-title">전체 메뉴</h1>
-        <p className="all-menu-period">
-          {formatShortDate(firstDate)} ~ {formatShortDate(lastDate)} 동안 나온 메뉴 {dishCount}개
+      <header className="mb-3">
+        <h1 id="all-menu-title" className="fw-bold text-hgu">전체 메뉴</h1>
+        <p className="text-secondary mb-0">
+          {formatShortDate(firstDate)} ~ {formatShortDate(lastDate)} 동안 나온 메뉴{" "}
+          <span className="badge bg-hgu">{dishCount}개</span>
         </p>
       </header>
 
-      <label className="all-menu-search">
-        메뉴 검색
+      <div className="mb-4" style={{ maxWidth: "360px" }}>
+        <label htmlFor="all-menu-search" className="form-label fw-bold">메뉴 검색</label>
         <input
+          id="all-menu-search"
           type="search"
+          className="form-control"
           value={keyword}
           placeholder="예: 돈까스"
           onChange={(event) => setKeyword(event.target.value)}
         />
-      </label>
+      </div>
 
-      {dishCount === 0 && <p>검색 결과가 없습니다.</p>}
+      {dishCount === 0 && <div className="alert alert-secondary">검색 결과가 없습니다.</div>}
 
-      <div className="campus-menu-grid">
+      <div className="row g-4 align-items-start">
         {cafeterias.map(
           (cafeteria) =>
             cafeteria.corners.length > 0 && (
-              <article key={cafeteria.key} className="campus-menu-card">
-                <h2>{cafeteria.name}</h2>
-                {cafeteria.corners.map((corner) => (
-                  <section key={corner.name}>
-                    <h3>{corner.name}</h3>
-                    <ul>
-                      {corner.dishes.map((dish) => (
-                        <MenuItem
-                          key={dish.dishId}
-                          dish={dish}
-                          average={averages[dish.dishId]}
-                          detail={`마지막 제공 ${formatShortDate(dish.lastServed)}`}
-                          onSelectDish={onSelectDish}
-                        />
-                      ))}
-                    </ul>
-                  </section>
-                ))}
-              </article>
+              <div key={cafeteria.key} className="col-12 col-md-6 col-lg-4">
+                <article className="card shadow-sm border-0">
+                  <h2 className="card-header bg-hgu-subtle text-hgu fs-5 fw-bold text-center py-3 border-0">
+                    {cafeteria.name}
+                  </h2>
+                  <div className="card-body">
+                    {cafeteria.corners.map((corner) => (
+                      <section key={corner.name} className="mb-3">
+                        {/* 코너가 없는 식당(맘스키친, 라운지)은 코너 제목을 생략한다 */}
+                        {corner.name !== "메뉴" && <h3 className="fs-6 fw-bold text-hgu mb-2">{corner.name}</h3>}
+                        <div className="list-group">
+                          {corner.dishes.map((dish) => (
+                            <MenuItem
+                              key={dish.dishId}
+                              dish={dish}
+                              average={averages[dish.dishId]}
+                              detail={`마지막 제공 ${formatShortDate(dish.lastServed)}`}
+                              onSelectDish={onSelectDish}
+                            />
+                          ))}
+                        </div>
+                      </section>
+                    ))}
+                  </div>
+                </article>
+              </div>
             ),
         )}
       </div>

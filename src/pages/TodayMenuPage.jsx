@@ -106,43 +106,63 @@ export default function TodayMenuPage({ reviews = [], onSelectDish }) {
     }
 
     return (
-        <section className="campus-menu" lang="ko" aria-labelledby="campus-menu-title">
-            <header className="campus-menu-heading">
-                <h1 id="campus-menu-title">오늘의 메뉴</h1>
-                <time dateTime={date}>{date}</time>
+        <section lang="ko" aria-labelledby="campus-menu-title">
+            <header className="d-flex justify-content-between align-items-end mb-4">
+                <h1 id="campus-menu-title" className="fw-bold text-hgu mb-0">오늘의 메뉴</h1>
+                <time className="badge text-bg-secondary fs-6" dateTime={date}>{date}</time>
             </header>
-            {!result && <p role="status">식단을 불러오는 중입니다…</p>}
+            {!result && (
+                <div className="text-center text-secondary py-5" role="status">
+                    <div className="spinner-border text-hgu mb-2" aria-hidden="true"></div>
+                    <p className="mb-0">식단을 불러오는 중입니다…</p>
+                </div>
+            )}
             {result?.failed && (
-                <div>
-                    <p role="alert">식단을 불러오지 못했습니다.</p>
-                    <button type="button" onClick={retry}>다시 시도</button>
+                <div className="alert alert-danger d-flex justify-content-between align-items-center">
+                    <span role="alert">식단을 불러오지 못했습니다.</span>
+                    <button type="button" className="btn btn-outline-danger btn-sm" onClick={retry}>다시 시도</button>
                 </div>
             )}
             {result?.cafeterias && (
                 <>
-                    <section className="campus-menu-ranking" aria-labelledby="campus-menu-ranking-title">
-                        <h2 id="campus-menu-ranking-title">최근 30분 인기 메뉴 TOP 5</h2>
-                        {topDishes.length === 0 ? (
-                            <p>최근 30분 동안 리뷰가 {MIN_RANKING_REVIEWS}개 이상 등록된 메뉴가 없습니다.</p>
-                        ) : (
-                            <ol className="campus-menu-ranking-list" tabIndex={0}>
-                                {topDishes.map(({ dish, average }) => (
-                                    <li key={dish.dishId}>
-                                        <span>{dish.name}</span>
-                                        <small>{dish.cafeteria} · ★ {average.toFixed(1)}</small>
-                                    </li>
-                                ))}
-                            </ol>
-                        )}
-                    </section>
-                    <div className="campus-menu-grid">
+                    {topDishes.length === 0 ? (
+                        <p className="alert alert-light border small py-2 mb-4">
+                            🏆 최근 30분 인기 메뉴: 아직 리뷰가 {MIN_RANKING_REVIEWS}개 이상 쌓인 메뉴가 없어요.
+                        </p>
+                    ) : (
+                        <section className="card border-warning shadow-sm mb-4" aria-labelledby="campus-menu-ranking-title">
+                            <div className="card-body">
+                                <h2 id="campus-menu-ranking-title" className="fs-5 fw-bold mb-3">
+                                    🏆 최근 30분 인기 메뉴 TOP 5
+                                </h2>
+                                <ol className="list-group list-group-numbered" tabIndex={0}>
+                                    {topDishes.map(({ dish, average }) => (
+                                        <li
+                                            key={dish.dishId}
+                                            className="list-group-item d-flex justify-content-between align-items-start"
+                                        >
+                                            <div className="ms-2 me-auto">
+                                                <div className="fw-bold">{dish.name}</div>
+                                                <small className="text-secondary">{dish.cafeteria}</small>
+                                            </div>
+                                            <span className="badge rounded-pill text-bg-warning">★ {average.toFixed(1)}</span>
+                                        </li>
+                                    ))}
+                                </ol>
+                            </div>
+                        </section>
+                    )}
+
+                    {/* 화면이 넓으면 한 줄에 3개(col-lg-4), 중간이면 2개(col-md-6), 좁으면 1개(col-12) */}
+                    <div className="row g-4 align-items-start">
                         {result.cafeterias.map((cafeteria) => (
-                            <CafeteriaSection
-                                key={cafeteria.key}
-                                cafeteria={cafeteria}
-                                ratingSummaries={allRatings}
-                                onSelectDish={onSelectDish}
-                            />
+                            <div key={cafeteria.key} className="col-12 col-md-6 col-lg-4">
+                                <CafeteriaSection
+                                    cafeteria={cafeteria}
+                                    ratingSummaries={allRatings}
+                                    onSelectDish={onSelectDish}
+                                />
+                            </div>
                         ))}
                     </div>
                 </>
