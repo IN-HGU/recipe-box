@@ -99,3 +99,9 @@
   color: #b42318;
   font-size: 14px;
 }
+/* 리뷰 작성 시간 */
+.review-date {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: #777777;
+}
