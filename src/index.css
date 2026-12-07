@@ -1,81 +1,91 @@
-/* 전체 페이지 기본 설정 */
-html {
+/* 대부분의 디자인은 Bootstrap 클래스로 처리하고,
+   Bootstrap에 없는 부분만 여기에 적는다. */
+
+/* 햄버거 버튼을 누르면 Navbar 아래 오른쪽에 열리는 메뉴 */
+.side-menu {
+  position: absolute;
+  top: 100%;
+  right: 12px; /* 햄버거 버튼 아래에 맞춘다 */
+  z-index: 1000;
+  min-width: 180px;
+  margin-top: 4px;
+}
+
+/* 햄버거 버튼 */
+.hamburger-button:hover,
+.hamburger-button.open {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* 햄버거 버튼의 흰색 선 한 줄 */
+.hamburger-line {
+  display: block;
+  width: 24px;
+  height: 3px;
   background-color: white;
+  border-radius: 3px;
+  transition: transform 0.2s, opacity 0.2s;
 }
 
-body {
-  margin: 0;
-  background-color: white;
-  color: #263746;
-  font-family: Arial, sans-serif;
-  font-size: 16px;
+/* 메뉴가 열리면 세 줄이 X 모양으로 바뀐다 */
+.hamburger-button.open .hamburger-line:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
 }
 
-/* 입력 요소 글꼴 */
-button,
-input,
-select,
-textarea {
-  font-family: Arial, sans-serif;
-  font-size: 16px;
+.hamburger-button.open .hamburger-line:nth-child(2) {
+  opacity: 0;
 }
 
-/* 앱 전체 배경 */
-.recipe-app-shell {
-  background-color: white;
-  color: #263746;
+.hamburger-button.open .hamburger-line:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
 }
 
-/* 상단 제목 영역 */
-.app-header {
-  display: flex;
-  justify-content: center;
-  padding: 20px;
-  background-color: #eaf6ff;
-  border-bottom: 1px solid #c5e5f7;
+/* ===== 포인트 색: 한동대 느낌의 남색 =====
+   Bootstrap 기본 파란색 대신 쓰는 색 클래스 */
+.bg-hgu {
+  background-color: #0b2e59;
+  color: white;
 }
 
-.app-header h1 {
-  margin: 0;
+.bg-hgu-subtle {
+  background-color: #e7eef7;
 }
 
-/* 제목을 누르면 홈으로 이동하는 버튼 */
-.app-title {
-  padding: 10px;
-  background-color: #eaf6ff;
-  color: #245b7a;
-  border: none;
-  font-size: 28px;
-  font-weight: bold;
+.text-hgu {
+  color: #0b2e59;
 }
 
-/* 본문 영역 */
-.recipe-main {
-  padding: 20px 0;
-  background-color: white;
+/* 남색 버튼 (리뷰 등록) */
+.btn-hgu {
+  background-color: #0b2e59;
+  color: white;
 }
 
-/* 저장 실패 안내 */
-.recipe-main > p {
-  margin: 15px;
-  padding: 10px;
-  color: #b42318;
+.btn-hgu:hover,
+.btn-hgu:focus {
+  background-color: #154a8a;
+  color: white;
 }
 
-/* 하단 정보 영역 */
-.app-footer {
-  padding: 20px;
-  background-color: #eaf6ff;
-  color: #245b7a;
-  border-top: 1px solid #c5e5f7;
-  text-align: center;
+/* 아침/점심/저녁 탭과 햄버거 메뉴에서 선택된 항목 */
+.nav-pills .nav-link {
+  color: #0b2e59;
 }
 
-.app-footer p {
-  margin: 10px 0;
-  font-size: 14px;
+.nav-pills .nav-link.active,
+.side-menu .list-group-item.active {
+  background-color: #0b2e59;
+  border-color: #0b2e59;
+  color: white;
 }
 
-.app-footer a {
-  color: #245b7a;
+/* 메뉴 한 줄: 마우스를 올리면 › 표시가 오른쪽으로 살짝 움직인다 */
+.menu-item-arrow {
+  line-height: 1;
+  transition: transform 0.2s;
+}
+
+.menu-item:hover .menu-item-arrow {
+  transform: translateX(3px);
+  color: #0b2e59 !important;
 }
