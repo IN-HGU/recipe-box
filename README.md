@@ -1,107 +1,47 @@
-# 오늘의 메뉴 IN HGU
+# Recipe Box
 
-한동대학교 **학생식당·맘스키친·라운지**의 오늘 식단과 학생들이 남긴 별점, 리뷰를 한곳에서 확인하는 웹 서비스입니다. 식사 전에는 최근 인기 메뉴를 비교하고, 식사 후에는 먹어 본 메뉴에 후기를 남길 수 있습니다.
+A dark, responsive React Recipe Box for saving recipes, ingredients, steps, tags, and cooking details in browser LocalStorage.
 
-[서비스 열기](https://recipe-box-iota-two.vercel.app/) · [팀 저장소](https://github.com/IN-HGU/recipe-box) · [원본 Recipe Box](https://github.com/a2rp/recipe-box)
+![Recipe Box preview](screenshot.png)
 
-## 사용 방법
+## Features
 
-1. **오늘의 메뉴**에서 식당별 식단과 메뉴 옆의 평균 별점을 확인합니다. 학생식당에서는 아침·점심·저녁 탭으로 끼니를 바꿀 수 있습니다.
-2. **메뉴 이름**을 눌러 리뷰와 작성 시간을 확인합니다. 별점 1~5점과 500자 이내의 후기를 입력해 등록하면 다른 사용자에게도 공유됩니다.
-3. **☰ → 전체 메뉴**에서 이름으로 이전 식단을 검색합니다. 메뉴를 선택하면 오늘의 메뉴와 같은 리뷰 화면이 열립니다. 뒤로가기를 누르면 직전에 보던 목록으로 돌아갑니다.
+- Add, edit, duplicate, and delete recipes.
+- Store ingredients, ordered steps, notes, tags, servings, and cooking times.
+- Search by title, category, or tag.
+- Filter by category and sort by newest, title, or category.
+- Image fallback, confirmation modal, responsive layout, and refresh-safe LocalStorage.
+- Fixed branded header, floating go-to-top button, and icon-only footer links.
 
-### 평균 별점과 인기 순위는 어떻게 다른가요?
+## Tech stack
 
-| 구분 | 집계 기준 |
-| --- | --- |
-| 메뉴 옆 평균 별점 | 해당 메뉴에 등록된 전체 리뷰의 평균입니다. 같은 식당과 코너에서 같은 메뉴가 다시 나오면 이전 리뷰도 함께 표시합니다. |
-| 최근 30분 인기 메뉴 TOP 5 | 오늘 제공되는 메뉴 중 최근 30분 동안 리뷰가 3개 이상 등록된 메뉴를 대상으로 합니다. 최근 평균 별점이 높은 순으로 최대 5개를 표시하고, 동점이면 최근 리뷰가 많은 메뉴를 먼저 보여 줍니다. |
+React, Vite, styled-components, CSS, LocalStorage, and React Icons.
 
-새 리뷰는 실시간으로 반영하며, 순위 집계의 기준 시각은 10분마다 갱신합니다. 조건을 충족한 메뉴가 없으면 안내 문구가 표시됩니다.
-
-## 로컬 실행
-
-Node.js 22 LTS와 npm을 권장합니다. 식단 조회와 리뷰 공유에는 인터넷 연결이 필요합니다.
+## Run locally
 
 ```bash
-git clone https://github.com/IN-HGU/recipe-box.git
-cd recipe-box
 npm install
 npm run dev
 ```
 
-터미널에 표시된 주소를 브라우저에서 엽니다. 기본 주소는 [http://localhost:5173](http://localhost:5173)입니다.
+Build with `npm run build` and deploy with `npm run deploy`.
 
-| 명령어 | 용도 |
-| --- | --- |
-| `npm run lint` | ESLint로 코드 검사 |
-| `npm run build` | 배포 파일을 `dist/`에 생성 |
-| `npm run preview` | 빌드한 결과를 로컬에서 확인 |
+## Live
 
-### Firebase 설정
+[Open the live project](https://a2rp.github.io/recipe-box/)
 
-기본 설정으로 실행하면 [src/firebase.js](src/firebase.js)에 지정된 Firebase 프로젝트에 연결됩니다. **로컬에서 등록한 리뷰도 같은 프로젝트를 사용하는 사람에게 보입니다.** 테스트용 리뷰를 작성하려면 별도 Firebase 프로젝트를 사용하세요.
+## Links
 
-1. Firebase 프로젝트에 웹 앱을 등록하고 Cloud Firestore의 기본 데이터베이스를 생성합니다.
-2. Authentication의 로그인 방법에서 익명 로그인을 활성화합니다.
-3. [firestore.rules](firestore.rules)를 Firestore 규칙에 적용하고 게시합니다. GitHub에 파일을 올리는 것만으로는 적용되지 않습니다.
-4. [src/firebase.js](src/firebase.js)의 웹 앱 설정을 새 프로젝트의 값으로 교체합니다.
+- Portfolio: [https://www.ashishranjan.net](https://www.ashishranjan.net)
+- GitHub: [https://github.com/a2rp](https://github.com/a2rp)
+- CodePen: [https://codepen.io/ash1198](https://codepen.io/ash1198)
+- LinkedIn: [https://www.linkedin.com/in/aashishranjan](https://www.linkedin.com/in/aashishranjan)
+- Facebook: [https://www.facebook.com/theash.ashish/](https://www.facebook.com/theash.ashish/)
+- YouTube: [https://www.youtube.com/@ashishranjan-ashz?sub_confirmation=1](https://www.youtube.com/@ashishranjan-ashz?sub_confirmation=1)
+- Email: [ash.ranjan09@gmail.com](mailto:ash.ranjan09@gmail.com)
 
-리뷰는 누구나 읽을 수 있고 작성 시 Firebase 익명 인증을 거칩니다. 익명 인증은 한동대 재학생 여부를 확인하지 않습니다. 자세한 설정과 테스트 절차는 [Firebase 설정 가이드](docs/firebase-setup.md)를 참고하세요.
+## Support
 
-## 기술 스택과 구조
-
-| 영역 | 사용 기술과 역할 |
-| --- | --- |
-| 화면 | React 18, JavaScript, Vite를 사용합니다. [App.jsx](src/App.jsx)에서 현재 화면, 이전 화면, 선택한 메뉴, 리뷰 목록을 관리합니다. |
-| 반응형 UI | Bootstrap 5.3.3을 CDN으로 불러오고 CSS로 색상과 카드 스타일을 조정합니다. 식당 카드는 데스크톱 3열, 태블릿 2열, 모바일 1열로 배치합니다. |
-| 식단 | [메뉴 API 모듈](src/components/campusMenu/menuApi.js)이 한국 날짜를 기준으로 한동대 식단을 가져와 식당·코너·끼니별로 정리합니다. |
-| 리뷰 | [리뷰 API 모듈](src/api/reviewApi.js)이 입력값을 검증하고 Firestore의 `reviews` 컬렉션에 저장합니다. `onSnapshot`으로 변경을 구독하고 서버 저장이 완료된 리뷰를 목록과 평균에 반영합니다. |
-| 배포 | Vercel에서 React 앱과 [HISNet 조회 함수](api/hisnet-menu.js)를 함께 제공합니다. |
-
-### 식단과 리뷰 연결
-
-한동대 식단 API에 `GET https://smart.handong.edu/api/service/menu?date=YYYYMMDD` 형식으로 요청합니다. 오늘 식단에서 일부 행이 누락되면 `/api/hisnet-menu`를 통해 HISNet 정보와 대조합니다. 코너를 확인할 수 없는 메뉴는 잘못된 리뷰 연결을 막기 위해 리뷰 작성을 제한합니다.
-
-메뉴 식별자 `dishId`는 식당, 코너, 메뉴 이름을 조합해 만듭니다. 날짜를 제외하므로 같은 코너에서 다시 판매한 메뉴의 리뷰가 이어집니다. 다른 코너에서 판매한 동명의 메뉴는 별도로 집계합니다.
-
-### 전체 메뉴에 식단 추가하기
-
-전체 메뉴는 [날짜별 식단 기록](data/campus-menu-history)에 저장하고 [allMenu.js](src/data/allMenu.js)에 등록한 식단을 검색합니다. 오늘의 메뉴를 조회해도 기록이 자동으로 추가되지는 않습니다.
-
-```bash
-node scripts/save-campus-menu.mjs
-```
-
-위 명령은 한국 시간 기준 오늘 식단을 JSON으로 저장합니다. 이미 저장한 날짜는 덮어쓰지 않으며 식단을 검증할 수 없으면 저장을 중단합니다. 새 파일을 [allMenu.js](src/data/allMenu.js)에서 불러오고 `menuHistory` 배열에 날짜순으로 추가한 뒤 다시 빌드합니다.
-
-## 배포와 동작 확인
-
-Vercel에서 GitHub 저장소를 연결하고 프로젝트 루트를 기준으로 Vite 프리셋, 빌드 명령 `npm run build`, 출력 디렉터리 `dist`를 사용합니다. HISNet 보완 기능에는 저장소의 `api/` 함수도 필요합니다. 로컬 개발과 미리보기에서는 [Vite 설정](vite.config.js)이 같은 경로를 제공합니다.
-
-- 오늘의 메뉴에서 학생식당 끼니 탭을 바꾸고 식단이 달라지는지 확인합니다.
-- 전체 메뉴에서 메뉴명 일부를 검색하고 리뷰 화면을 거쳐 목록으로 돌아갑니다.
-- 테스트용 Firebase에서 공백 리뷰가 거절되는지, 정상 리뷰가 다른 브라우저에도 반영되는지 확인합니다.
-- 화면 폭을 줄이면서 카드 열 수가 바뀌고 메뉴명과 별점이 겹치지 않는지 확인합니다.
-
-## 팀 소개
-
-한동대학교 OSS 팀 프로젝트 4조
-
-| 팀원 | 담당 기능 |
-| --- | --- |
-| 임성열 | 리뷰 작성·조회·검증, 평균 별점과 작성 시간 표시, Firestore 연동 및 보안 규칙, 전체 메뉴와 화면 이동, Bootstrap 반응형 UI와 끼니 탭 |
-| 추수아 | 한동대 식단 Open API 연동, 데이터 정규화, 날짜별 식단 기록, 인기 순위와 갱신 로직, HISNet 코너 정보 보완 |
-| 공동 | 데이터 형식과 `dishId` 설계, 통합 테스트, 보고서 작성 |
-
-## 한계와 개선 계획
-
-학교 식단 API에 장애가 발생하면 오늘의 메뉴 조회가 제한됩니다. HISNet 연동은 누락된 코너 정보를 보완하는 용도입니다. 현재 리뷰 수정과 신고 기능은 지원하지 않으며, 향후 리뷰 관리와 사진 첨부 기능을 추가할 계획입니다.
-
-## 오픈소스 출처와 라이선스
-
-Ashish Ranjan의 [Recipe Box](https://github.com/a2rp/recipe-box)를 기반으로 개발했습니다. 원본의 React·Vite 프로젝트 구조와 목록에서 항목을 선택하는 흐름을 활용하고, 개인 레시피를 브라우저에 저장하던 기능을 학교 식단 조회와 학생 간 리뷰 공유 기능으로 확장했습니다.
-
-원본의 [MIT License](LICENSE)와 저작권 고지를 유지합니다.
-
-Copyright (c) 2026 Ashish Ranjan
+- Support: [https://a2rp-donation-page.netlify.app/](https://a2rp-donation-page.netlify.app/)
+- Buy Me a Coffee: [https://buymeacoffee.com/a2rp](https://buymeacoffee.com/a2rp)
+- Patreon: [https://patreon.com/a2rp](https://patreon.com/a2rp)
